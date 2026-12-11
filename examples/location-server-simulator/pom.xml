@@ -17,7 +17,7 @@
 
   <properties>
     <!-- Restcomm properties -->
-    <jss7.restcomm.version>9.0.0-304</jss7.restcomm.version>
+    <jss7.restcomm.version>9.0.0-1569</jss7.restcomm.version>
     <!-- Restcomm jDiameter components versions -->
     <restcomm.diameter.jdiameter.version>2.2.0-SNAPSHOT</restcomm.diameter.jdiameter.version>
     <restcomm.diameter.mux.version>2.2.0-SNAPSHOT</restcomm.diameter.mux.version>
