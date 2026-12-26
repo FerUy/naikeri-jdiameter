@@ -103,7 +103,7 @@ public class LocationServerSimulator {
                 Examples:
                 curl -X GET 127.0.0.1:4567/lrr?msisdn=59899077937\&locationEvent=4\&lcsReferenceNumber=1
                 Web browser
-                http://localhost:4567/lrr?msisdn=573195897484&locationEvent=2&lcsReferenceNumber=281
+                http://localhost:4567/lrr?msisdn=573195897484&locationEvent=2&lcsReferenceNumber=28
 
              */
             get("/lrr", new RouteImpl("/lrr") {
@@ -245,6 +245,8 @@ public class LocationServerSimulator {
             Integer referenceNumber = null;
             if (lcsReferenceNumber != null)
                 referenceNumber = Integer.parseInt(lcsReferenceNumber);
+            if (referenceNumber != null && referenceNumber > 255)
+                throw new IllegalArgumentException("lcsReferenceNumber is a single octet, 0 to 255");
 
             Long deferredLocationTypeOverride = null;
             if (deferredLocationType != null && !deferredLocationType.isEmpty())

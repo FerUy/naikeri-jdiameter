@@ -131,7 +131,7 @@ public class SLgReferencePoint extends SLgSessionFactoryImpl implements NetworkR
         AvpSet plrAvpSet = plr.getMessage().getAvps();
 
         if (plr.getMessage().getAvps().getAvp(Avp.LCS_REFERENCE_NUMBER) != null)
-            lcsReferenceNumber = plr.getMessage().getAvps().getAvp(Avp.LCS_REFERENCE_NUMBER).getInteger32();
+            lcsReferenceNumber = lcsReferenceNumberFrom(plr.getMessage().getAvps().getAvp(Avp.LCS_REFERENCE_NUMBER).getOctetString());
 
         plrAvpSet.getAvp(Avp.SLG_LOCATION_TYPE).getInteger32();
         if (plrAvpSet.getAvp(Avp.USER_NAME) != null) {
@@ -614,7 +614,7 @@ public class SLgReferencePoint extends SLgSessionFactoryImpl implements NetworkR
 
             if (lcsReferenceNumber != null) {
                 if (lcsReferenceNumber >= 0) {
-                    lrrAvpSet.addAvp(Avp.LCS_REFERENCE_NUMBER, lcsReferenceNumber, 10415, false, false, true);
+                    lrrAvpSet.addAvp(Avp.LCS_REFERENCE_NUMBER, new byte[] {lcsReferenceNumber.byteValue()}, 10415, false, false);
                     // A per-request override takes precedence over the configured value.
                     Long effectiveDeferredLocationType = deferredLocationTypeOverride;
                     if (effectiveDeferredLocationType == null && subscriberElement.deferredMtLrDataLocationType != null) {
@@ -805,6 +805,15 @@ public class SLgReferencePoint extends SLgSessionFactoryImpl implements NetworkR
         } catch (Exception e) {
             logger.error(">< Got exception while processing [LRA] Location-Report-Answer", e);
         }
+    }
+
+    /**
+     * LCS-Reference-Number is an OctetString of length 1, 3GPP TS 29.172 clause 7.4.37.
+     *
+     * <p>Taking the last octet also accepts the 4-octet integer that the GMLC used to send.
+     */
+    private static Integer lcsReferenceNumberFrom(byte[] octets) {
+        return octets == null || octets.length == 0 ? null : octets[octets.length - 1] & 0xFF;
     }
 
     private String getSLgExperimentalResultString(int code) {
