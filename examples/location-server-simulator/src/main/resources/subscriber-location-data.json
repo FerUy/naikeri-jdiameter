@@ -1048,6 +1048,26 @@
       "locationResult": "4221"
     },
     {
+      "imsi": "748026871012329",
+      "msisdn": "59894455669",
+      "lmsi": "4294967208",
+      "servingNode": {
+        "mscNumber": "5989900022",
+        "lcsCapabilitySets": 1
+      },
+      "additionalServingNode": {
+        "sgsnNumber": "5989900023",
+        "sgsnName": "dra.simulator",
+        "sgsnRealm": "epc.mnc000.mcc000.3gppnetwork.org",
+        "lcsCapabilitySets": 3,
+        "gmlcAddress": "189.0.29.201"
+      },
+      "gmlcAddress": "10.2.1.200",
+      "pprAddress": "10.1.1.57",
+      "riaFlags": 1,
+      "locationResult": "3002"
+    },
+    {
       "imsi": "748026871012325",
       "msisdn": "59894455665",
       "lmsi": "4294967205",
