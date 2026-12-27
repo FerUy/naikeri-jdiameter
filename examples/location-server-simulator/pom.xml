@@ -161,6 +161,12 @@
   <build>
     <plugins>
       <plugin>
+        <!-- The version inherited from restcomm-parent cannot read Java 11 class files -->
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <version>5.1.9</version>
+      </plugin>
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-dependency-plugin</artifactId>
         <executions>
